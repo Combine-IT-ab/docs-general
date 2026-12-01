@@ -14,8 +14,8 @@ keywords:
   - ongoing wms return order business central
 faq:
   - question: "Should returns be sent as return orders or as inbound orders in Ongoing?"
-    answer: "CombineIT's standard is inbound orders. Return orders are possible when every order ships from Ongoing. Ongoing links the return to the original order and its lines, but only accepts it when the original order was shipped from Ongoing. If some orders ship from another warehouse or are drop shipped, send returns as inbound orders instead."
-last_reviewed: 2026-11-19
+    answer: "Both are CombineIT standards. Inbound orders are the default and work wherever the original order was shipped from. Return orders are the standard when you want real returns in Ongoing, linked to the original order and its lines. Ongoing only accepts a return order when the original order was shipped from Ongoing, so if some orders ship from another warehouse or are drop shipped, send returns as inbound orders instead."
+last_reviewed: 2026-12-01
 ---
 
 # Business Central and Ongoing WMS: returns
@@ -38,6 +38,8 @@ A customer return is registered as a sales return order in Business Central, cop
 3. The warehouse receives the goods (Ongoing).
 4. Ongoing reports the received quantities, the same way as for a purchase order (Ongoing, Web Connect).
 5. The return receipt is posted if posting of returns is on in the logistics setup. The credit memo is then handled in Business Central (Business Central).
+
+**Return orders need the original shipment.** The original order must have gone to Ongoing through the integration, and its shipment must have come back and been posted in Business Central. The Ongoing order ID and line IDs are stored on that posted shipment, and the return order fetches them from there. Each return line is matched to the line it was copied from on the same shipment, never to a line on another order.
 
 ```mermaid
 sequenceDiagram
@@ -64,11 +66,12 @@ Return order in Ongoing:
 | Ongoing field | Business Central source | Note |
 |---|---|---|
 | `returnOrderNumber` | Return order number | |
-| `customerOrder.orderId` | Ongoing order ID of the original order | Stored when the original order was sent |
+| `customerOrder.orderId` | Ongoing order ID of the original order | Fetched from the posted shipment of the original order |
 | `returnOrderLines.returnOrderRowNumber` | Line number | |
-| `returnOrderLines.customerOrderLine.orderLineId` | Ongoing line ID of the original order line | |
+| `returnOrderLines.customerOrderLine.orderLineId` | Ongoing line ID of the original order line | Fetched from the matching line on the same shipment |
 | `returnOrderLines.toBeReturnedNumberOfItems` | Quantity | |
 | `returnOrderLines.returnCause` | Return reason | Mapped with [WMS return reason codes](../../../general/wms-return-reason-codes.md) |
+| `tracking.waybill`, `tracking.trackingUrl` | Waybill number and tracking link of the return | |
 
 Inbound order in Ongoing: the same fields as a [purchase order](purchase-order.md), with the return reason code from the return line on each line.
 
@@ -76,8 +79,10 @@ Inbound order in Ongoing: the same fields as a [purchase order](purchase-order.m
 
 | Object | Role |
 |---|---|
-| `ONGOING-RETURNORDER` | Sends the return as a return order linked to the original order |
+| `ONGOING-RETURNORDER` | Sends the return as a return order linked to the original order. This is the standard when returns should be return orders in Ongoing |
+| `ONGOING-CUSTOMERORDER` | Fetches the Ongoing order ID from the posted shipment of the original order |
 | `ONGOING-RETURNORDERLINES`, `ONGOING-CUSTOMERORDERLINE`, `ONGOING-RETURNCAUSE` | Return lines, original order line and return reason |
+| `ONGOING-TRACKING1` | Waybill and tracking link of the return |
 | `ONGOING-PURCHASEORDER` | Sends the return as an inbound order. This is CombineIT's standard, used when no return object is chosen in the logistics setup |
 | `ONGOING-INSTATUSCHANGE`, `ONGOING-INSTATUS` | Receive and fetch the status of the received goods |
 
@@ -87,12 +92,14 @@ Inbound order in Ongoing: the same fields as a [purchase order](purchase-order.m
 |---|---|---|
 | A return order refers to an order that did not ship from Ongoing | Ongoing rejects it | Send returns as inbound orders, or handle that return outside the integration |
 | The return order was not copied from a posted shipment or invoice | The link to the original Ongoing order is missing | Create the return order with Copy Document from the posted document |
+| The original shipment never came back through the integration, so no Ongoing order ID is stored | The return order is sent without `customerOrder`, and Ongoing answers `Unknown error` | Check that the original order went to Ongoing and that its shipment was posted by the integration. Otherwise send the return as an inbound order |
+| A return line has no matching line on the original shipment in Ongoing, for example freight or another service line | Ongoing rejects the line with `OrderRowNotFound` | Remove the line from the return order. Only item lines are returned through Ongoing |
 
 ## Frequently asked questions
 
 ### Should returns be sent as return orders or as inbound orders in Ongoing?
 
-CombineIT's standard is inbound orders. Return orders are possible when every order ships from Ongoing. Ongoing links the return to the original order and its lines, but only accepts it when the original order was shipped from Ongoing. If some orders ship from another warehouse or are drop shipped, send returns as inbound orders instead.
+Both are CombineIT standards. Inbound orders are the default and work wherever the original order was shipped from. Return orders are the standard when you want real returns in Ongoing, linked to the original order and its lines. Ongoing only accepts a return order when the original order was shipped from Ongoing, so if some orders ship from another warehouse or are drop shipped, send returns as inbound orders instead.
 
 ## Related
 
