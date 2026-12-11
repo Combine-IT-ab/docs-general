@@ -68,6 +68,7 @@ sequenceDiagram
 
 | Situation | Vad som händer | Gör så här |
 |---|---|---|
+| Dokumentet är stängt men journalen är tom | Saldot når inte journalen | Se [WMS-dokumentet är stängt men journalen är tom](../../../../../how-to/web-connect/wms-document-closed-nothing-in-journal.md) |
 | Posten i jobbkön körs inte | Ingen avstämning görs | Se [Integrationer körs inte](../../../../../how-to/web-connect/integration-not-running.md) |
 | Stora skillnader i journalen | Ingenting bokförs förrän du bokför | Kontrollera leveranser, inleveranser och justeringar i Entries innan du bokför |
 

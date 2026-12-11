@@ -210,6 +210,7 @@ nav:
       - Resend an Outgoing Message: how-to/web-connect/resend-outgoing-message.md
       - Outgoing Inventory to External Systems: how-to/web-connect/outgoing-inventory-to-external-systems.md
       - WMS "Request not sent" Error: how-to/web-connect/wms-request-not-sent-error.md
+      - WMS Document Closed, Empty Journal: how-to/web-connect/wms-document-closed-nothing-in-journal.md
       - Integrations or Automation Not Running: how-to/web-connect/integration-not-running.md
       - "Database Full: Retention Policies": how-to/web-connect/database-full-enable-retention-policies.md
       - "Record Stuck: Locked by Session": how-to/web-connect/record-stuck-locked-by-session.md

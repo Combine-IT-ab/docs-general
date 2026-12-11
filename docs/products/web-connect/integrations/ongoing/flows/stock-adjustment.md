@@ -74,6 +74,7 @@ sequenceDiagram
 | Situation | What happens | What to do |
 |---|---|---|
 | The Ongoing system name is not in the text mapping | The adjustment cannot be linked to the logistics setup | Add the system name to the mapping `ONGOING-SYSTEM-TO-LOGISTICSCOD` |
+| The document is closed but nothing is in the journal | The change does not reach the journal, for example because the item is missing in Business Central | See [WMS document is closed but nothing is in the journal](../../../../../how-to/web-connect/wms-document-closed-nothing-in-journal.md) |
 | The journal line cannot be posted, for example for a blocked item | The line stays in the journal | Correct the cause and post the journal |
 
 ## Frequently asked questions

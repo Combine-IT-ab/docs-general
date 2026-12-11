@@ -10,6 +10,7 @@
 - [How do I resend an outgoing message from Web Connect Outgoing Data?](resend-outgoing-message.md)
 - [Outgoing Inventory to External Systems](outgoing-inventory-to-external-systems.md)
 - [WMS Document shows "Request not sent" with error](wms-request-not-sent-error.md)
+- [WMS document is closed but nothing is in the journal](wms-document-closed-nothing-in-journal.md)
 - [Integrations or automation not running](integration-not-running.md)
 - [Database is full: enable retention policies](database-full-enable-retention-policies.md)
 - [Incoming record is stuck: Locked by Session](record-stuck-locked-by-session.md)
