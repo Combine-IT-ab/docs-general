@@ -10,6 +10,7 @@ Step-by-step guides for common tasks and troubleshooting across CombineIT produc
 - [How do I resend an outgoing message from Web Connect Outgoing Data?](web-connect/resend-outgoing-message.md)
 - [Outgoing Inventory to External Systems](web-connect/outgoing-inventory-to-external-systems.md)
 - [WMS Document shows "Request not sent" with error](web-connect/wms-request-not-sent-error.md)
+- [WMS document is closed but nothing is in the journal](web-connect/wms-document-closed-nothing-in-journal.md)
 - [Database is full: enable retention policies](web-connect/database-full-enable-retention-policies.md)
 - [Incoming record is stuck: Locked by Session](web-connect/record-stuck-locked-by-session.md)
 - ["Entity already exists" when sending to an external API](web-connect/entity-already-exists-update-with-external-id.md)

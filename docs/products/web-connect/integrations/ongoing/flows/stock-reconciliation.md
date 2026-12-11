@@ -70,6 +70,7 @@ sequenceDiagram
 | Situation | What happens | What to do |
 |---|---|---|
 | The job queue entry is not running | No reconciliation is made | See [Integrations not running](../../../../../how-to/web-connect/integration-not-running.md) |
+| The document is closed but nothing is in the journal | The balance does not reach the journal | See [WMS document is closed but nothing is in the journal](../../../../../how-to/web-connect/wms-document-closed-nothing-in-journal.md) |
 | Large differences in the journal | Nothing is posted until you post | Check shipments, receipts and adjustments in Entries before you post |
 
 ## Frequently asked questions
