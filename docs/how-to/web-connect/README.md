@@ -31,3 +31,4 @@
 - [How do I test what an outgoing mapping produces?](test-a-mapping-with-test-message.md)
 - [How do I check that an incoming order matches what the customer paid?](check-order-total-before-release.md)
 - [Ongoing rejects a return order for an order it did not ship](ongoing-rejects-return-order.md)
+- [A trigger on insert never creates outgoing data: the object's table view filters on a FlowField](outgoing-sync-table-view-blocks-insert-trigger.md)

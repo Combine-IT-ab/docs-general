@@ -76,7 +76,7 @@ All objects live in your own Business Central. You can see and change every sett
 | **Upload OK Condition Code** | A condition on the response that decides whether the upload counts as successful. |
 | **Extract Ext. Id From Create** | The ID that the external system returns when a record is created is saved as the external ID in Business Central. |
 | **Process Created Content** | When outgoing data is sent, a record is also created in the incoming data and processed. Used for example to save the Business Central order number as the external ID in the other system. |
-| **Outgoing Sync Table View** | A filter on the table that limits which records are sent, for example only items of a certain type. |
+| **Outgoing Sync Table View** | A filter on the table that limits which records are sent, for example only items of a certain type. It is checked when a trigger fires, so do not filter on FlowFields or fields that are filled in later, see [A trigger on insert never creates outgoing data](../../../how-to/web-connect/outgoing-sync-table-view-blocks-insert-trigger.md). |
 | **Item Data Export**, **Price Data Export**, **Inventory Data Export** and **Customer Data Export** | Marks the object as the one that sends items, prices, stock or customers, for the standard exports in Web Connect. |
 
 ## Processing incoming data
