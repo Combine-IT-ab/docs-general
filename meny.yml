@@ -231,6 +231,7 @@ nav:
       - Test an Outgoing Mapping: how-to/web-connect/test-a-mapping-with-test-message.md
       - Check the Order Total Before Release: how-to/web-connect/check-order-total-before-release.md
       - Ongoing Rejects a Return Order: how-to/web-connect/ongoing-rejects-return-order.md
+      - Insert Trigger Blocked by the Object's Table View: how-to/web-connect/outgoing-sync-table-view-blocks-insert-trigger.md
     - Easy Connect:
       - Overview: how-to/easy-connect/README.md
       - Orders Not Handled Automatically: how-to/easy-connect/orders-not-handled-automatically.md

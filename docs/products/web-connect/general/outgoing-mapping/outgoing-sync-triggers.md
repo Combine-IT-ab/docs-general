@@ -45,6 +45,8 @@ All triggers live in your own Business Central. You can see and change every tri
 
 The table view and the condition decide whether a change creates outgoing data at all. To record the change but wait to send it until the record is complete, use **Upload Condition Code** on the [object](../objects.md) instead.
 
+The **Outgoing Sync Table View** on the object is also checked when the trigger fires. If that table view filters on a FlowField, or on a field that is filled in after the record that fires the trigger is inserted, a trigger on insert never creates outgoing data. Put the filter in **Trigger By Table View** on the watched table instead. See [A trigger on insert never creates outgoing data](../../../../how-to/web-connect/outgoing-sync-table-view-blocks-insert-trigger.md).
+
 ## Examples
 
 **Item data:** the item object with **Trigger on Modify** `Some Fields`, with the fields that the external system uses. Changes to other fields do not send the item.
@@ -71,3 +73,4 @@ Test changes in a sandbox first. Records that changed before the trigger was set
 - [Web Connect Outgoing Mapping](README.md)
 - [Web Connect Condition List](../condition-list.md)
 - [Web Connect Item Inventory](../item-inventory.md)
+- [A trigger on insert never creates outgoing data: the object's table view filters on a FlowField](../../../../how-to/web-connect/outgoing-sync-table-view-blocks-insert-trigger.md)
