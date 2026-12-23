@@ -14,6 +14,7 @@ All triggers live in your own Business Central. You can see and change every tri
 
 - The triggers must be turned on in [Web Connect General Setup](../general-setup.md).
 - The user who makes the change must have the permission set **WCM WEB CONNECT**. Without it nothing is triggered and nothing is logged. This is the most common reason that a change is not sent. See [Outgoing triggers do not fire](../../../../how-to/web-connect/outgoing-triggers-missing-permission.md).
+- The object must have a trigger row of its own, where **WCM Object** and **Trigger Object** are the same. This also applies when only changes in another table should send the object. The row can then be left blank, but without it the trigger on the other table does not fire.
 
 ## What is watched
 
@@ -56,6 +57,8 @@ The **Outgoing Sync Table View** on the object is also checked when the trigger 
 **Shipment:** the shipment object with **Trigger on Post**, and a **Trigger By Table View** that only includes shipments for orders from the external system.
 
 **Order status:** the sales order with **Trigger on Modify** and a **Trigger Condition** that the order is released.
+
+**Order status to a warehouse system:** the object that updates the order status has two rows. The first is the object itself, left blank. The second has the sales order as **Trigger Object**, with a **Relation Code** to the warehouse document and **Trigger on Modify** `Some Fields` on the field Status. When the order is reopened or released, the new status is sent.
 
 ## Configure it yourself in Business Central
 
