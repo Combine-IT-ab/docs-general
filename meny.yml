@@ -16,6 +16,7 @@ nav:
       - Integration Variables: products/web-connect/general/integration-variables.md
       - Destinations: products/web-connect/general/destinations.md
       - Entries: products/web-connect/general/entries.md
+      - Background Log Entries: products/web-connect/general/background-log-entries.md
       - Text Mapping: products/web-connect/general/text-mapping.md
       - Item Inventory: products/web-connect/general/item-inventory.md
       - Dynamic Flow Fields: products/web-connect/general/dynamic-flow-fields.md
