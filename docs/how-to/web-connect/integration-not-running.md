@@ -51,6 +51,8 @@ For each entry, check that:
 
 If an entry has stopped, open it and read the error message, then choose **Set Status to Ready** to restart it. If it fails again immediately, the error message points to the underlying cause.
 
+If an entry stays *In Process* for a long time, open [Web Connect Background Log Entries](../../products/web-connect/general/background-log-entries.md). It shows which step the job is in, how many records it has processed and whether it is still moving.
+
 To see that the chain works, run the entries once in the foreground: Download/Update first, then Logistics. Any error is shown directly.
 
 Install [Job Queue Monitor](../../products/job-queue-monitor/README.md) to keep the entries running. It restarts them when they stop.
@@ -84,4 +86,5 @@ If you are unsure, contact us before changing anything in a production environme
 - [Web Connect General Setup](../../products/web-connect/general/general-setup.md)
 - [Web Connect Integrations](../../products/web-connect/general/integrations.md)
 - [Web Connect Entries](../../products/web-connect/general/entries.md)
+- [Web Connect Background Log Entries](../../products/web-connect/general/background-log-entries.md)
 - [How do I resend an outgoing message?](resend-outgoing-message.md)
