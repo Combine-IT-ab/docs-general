@@ -72,6 +72,7 @@ sequenceDiagram
 
 | Situation | Vad som händer | Gör så här |
 |---|---|---|
+| Dokumentet är stängt men journalen är tom | Ändringen når inte journalen, till exempel för att artikeln saknas i Business Central | Se [WMS-dokumentet är stängt men journalen är tom](../../../../../how-to/web-connect/wms-document-closed-nothing-in-journal.md) |
 | Namnet på Ongoing-systemet finns inte i textmappningen | Justeringen kan inte kopplas till logistikinställningarna | Lägg till systemnamnet i mappningen `ONGOING-SYSTEM-TO-LOGISTICSCOD` |
 | Journalraden kan inte bokföras, till exempel för en spärrad artikel | Raden ligger kvar i journalen | Rätta orsaken och bokför journalen |
 

@@ -87,6 +87,7 @@ The document mapping copies values between the Business Central document and the
 
 ## Related
 
+- [WMS document is closed but nothing is in the journal](../../../how-to/web-connect/wms-document-closed-nothing-in-journal.md)
 - [Web Connect Logistics Setup](logistics-setup.md)
 - [Web Connect WMS/Return Reason Codes](wms-return-reason-codes.md)
 - [Web Connect Incoming Data](incoming-data/README.md)

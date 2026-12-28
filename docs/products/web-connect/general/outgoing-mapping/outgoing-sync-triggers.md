@@ -14,6 +14,7 @@ All triggers live in your own Business Central. You can see and change every tri
 
 - The triggers must be turned on in [Web Connect General Setup](../general-setup.md).
 - The user who makes the change must have the permission set **WCM WEB CONNECT**. Without it nothing is triggered and nothing is logged. This is the most common reason that a change is not sent. See [Outgoing triggers do not fire](../../../../how-to/web-connect/outgoing-triggers-missing-permission.md).
+- The object must have a trigger row of its own, where **WCM Object** and **Trigger Object** are the same. This also applies when only changes in another table should send the object. The row can then be left blank, but without it the trigger on the other table does not fire.
 
 ## What is watched
 
@@ -45,6 +46,8 @@ All triggers live in your own Business Central. You can see and change every tri
 
 The table view and the condition decide whether a change creates outgoing data at all. To record the change but wait to send it until the record is complete, use **Upload Condition Code** on the [object](../objects.md) instead.
 
+The **Outgoing Sync Table View** on the object is also checked when the trigger fires. If that table view filters on a FlowField, or on a field that is filled in after the record that fires the trigger is inserted, a trigger on insert never creates outgoing data. Put the filter in **Trigger By Table View** on the watched table instead. See [A trigger on insert never creates outgoing data](../../../../how-to/web-connect/outgoing-sync-table-view-blocks-insert-trigger.md).
+
 ## Examples
 
 **Item data:** the item object with **Trigger on Modify** `Some Fields`, with the fields that the external system uses. Changes to other fields do not send the item.
@@ -54,6 +57,8 @@ The table view and the condition decide whether a change creates outgoing data a
 **Shipment:** the shipment object with **Trigger on Post**, and a **Trigger By Table View** that only includes shipments for orders from the external system.
 
 **Order status:** the sales order with **Trigger on Modify** and a **Trigger Condition** that the order is released.
+
+**Order status to a warehouse system:** the object that updates the order status has two rows. The first is the object itself, left blank. The second has the sales order as **Trigger Object**, with a **Relation Code** to the warehouse document and **Trigger on Modify** `Some Fields` on the field Status. When the order is reopened or released, the new status is sent.
 
 ## Configure it yourself in Business Central
 
@@ -65,9 +70,42 @@ The table view and the condition decide whether a change creates outgoing data a
 
 Test changes in a sandbox first. Records that changed before the trigger was set up are not sent by themselves. Add them manually in [Web Connect Outgoing Data](outgoing-data-web.md).
 
+## Best Practice
+
+### Send a Message Only for Documents Created by an Integration
+
+Use this when a message, for example an order confirmation, should be sent when an integration creates a document, but not when a user creates an order or a quote manually.
+
+**Standard:** trigger on modify of the **WCM Source** field on the document header.
+
+1. Set **Trigger on Modify** to **Some Fields**.
+2. Add **WCM Source** as the only trigger field.
+
+Why it works:
+
+- Web Connect sets **WCM Source** only when an integration creates the document. The field is blank on documents created manually.
+- The field is not changed afterwards, so the message is sent once.
+- Business Central first inserts the document with only the primary key. The other fields, including **WCM Source**, arrive in a modify right after. The modify trigger therefore catches the creation.
+- Standard fields can be changed by other processes in Business Central. Web Connect fields are only updated by Web Connect mappings.
+
+**Why not Trigger on Insert:** many processes in Business Central insert records without running the insert events, especially in posting routines. Web Connect, and any other app, never sees those inserts, so the trigger does not fire.
+
+**Alternative:** use **Trigger on Incremental** instead. It goes through the records that are new since the last record it handled, however they were inserted. The message is then sent when the incremental check runs (see **Incremental Check**), not immediately. Do not use **Trigger on Job Queue** for this: it creates outgoing data for every record in the table view on each run.
+
+### New or Changed Triggers Need a New Session
+
+Business Central activates outgoing sync triggers when a session starts. A trigger that is added or changed (for example Trigger on Insert or Trigger on Modify) does not fire in a session that was already open.
+
+1. Save the trigger.
+2. Sign out of Business Central and sign in again. Refreshing the page (F5) is not enough.
+3. Test the trigger in the new session.
+
+If a new trigger seems not to work, start a new session before troubleshooting further. Business Central's change log works the same way and asks for a restart of the session when it is enabled.
+
 ## Related
 
 - [Web Connect Outgoing Data](outgoing-data-web.md)
 - [Web Connect Outgoing Mapping](README.md)
 - [Web Connect Condition List](../condition-list.md)
 - [Web Connect Item Inventory](../item-inventory.md)
+- [A trigger on insert never creates outgoing data: the object's table view filters on a FlowField](../../../../how-to/web-connect/outgoing-sync-table-view-blocks-insert-trigger.md)

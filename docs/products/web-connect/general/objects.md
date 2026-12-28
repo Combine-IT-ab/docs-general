@@ -76,7 +76,7 @@ All objects live in your own Business Central. You can see and change every sett
 | **Upload OK Condition Code** | A condition on the response that decides whether the upload counts as successful. |
 | **Extract Ext. Id From Create** | The ID that the external system returns when a record is created is saved as the external ID in Business Central. |
 | **Process Created Content** | When outgoing data is sent, a record is also created in the incoming data and processed. Used for example to save the Business Central order number as the external ID in the other system. |
-| **Outgoing Sync Table View** | A filter on the table that limits which records are sent, for example only items of a certain type. |
+| **Outgoing Sync Table View** | A filter on the table that limits which records are sent, for example only items of a certain type. It is checked when a trigger fires, so do not filter on FlowFields or fields that are filled in later, see [A trigger on insert never creates outgoing data](../../../how-to/web-connect/outgoing-sync-table-view-blocks-insert-trigger.md). |
 | **Item Data Export**, **Price Data Export**, **Inventory Data Export** and **Customer Data Export** | Marks the object as the one that sends items, prices, stock or customers, for the standard exports in Web Connect. |
 
 ## Processing incoming data
@@ -97,6 +97,7 @@ These fields are used on the object for sales headers.
 |-------|-------------|
 | **Enable Totals Check** | Before the document is released, Business Central compares its total with the total in the message. Which values are compared is set with **Document Totals Function** in the [mapping](incoming-data/mapping.md). |
 | **Enable VAT Check** | The VAT amount is compared in the same way. |
+| **Totals Check Condition** and **VAT Check Condition** | A [condition](condition-list.md) that must be met for the totals check or the VAT check to run. Leave them empty to check every document. |
 | **Total Amt. Document Tolerance** | How much the totals may differ, for example for rounding. |
 | **Auto Release Documents** | The document is released automatically when it has been created and checked. |
 | **Auto-Release Condition Code** | A [condition](condition-list.md) that must be met for the document to be released automatically. |
