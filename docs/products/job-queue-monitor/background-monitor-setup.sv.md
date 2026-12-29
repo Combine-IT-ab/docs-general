@@ -52,7 +52,7 @@ Visar licensmodellen och hur länge licensen gäller. Kontakta [info@combineit.s
 |---|---|
 | **Monitor Active** | Posten övervakas. |
 | **Monitor Max Runtime (min)** | Längsta körtid i minuter för den här posten. Är den 0 gäller **Job Queue General Runtime Max (min)**. |
-| **E-mail Receipient List** | Mailadresser för den här posten. |
+| **E-mail Receipient List** | Mailadresser för den här posten. De ersätter den allmänna listan i **Background Monitor Setup**. |
 | **Set to Ready** | En post som stannat med fel sätts till *Ready* automatiskt. Är den av får du bara mailet. |
 
 ## Relaterat
