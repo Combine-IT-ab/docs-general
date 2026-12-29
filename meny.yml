@@ -196,6 +196,10 @@ nav:
     - Master Data Change Log: products/easy-connect/master-data-change-log.md
     - Sync Log Entries: products/easy-connect/sync-log-entries.md
     - Job Queues: products/easy-connect/job-queues.md
+  - Orderly Trust:
+    - Overview: products/orderly-trust/README.md
+    - Clear Backorders: products/orderly-trust/backorders.md
+    - Order Status: products/orderly-trust/order-status.md
   - Job Queue Monitor:
     - Overview: products/job-queue-monitor/README.md
     - Background Monitor Setup: products/job-queue-monitor/background-monitor-setup.md
@@ -410,3 +414,7 @@ nav_sv:
     - Jobbköer: products/easy-connect/job-queues.sv.md
     - Guider: how-to/easy-connect/README.sv.md
     - Order synkas inte automatiskt: how-to/easy-connect/orders-not-handled-automatically.sv.md
+  - Orderly Trust:
+    - Översikt: products/orderly-trust/README.sv.md
+    - Rensa restordrar: products/orderly-trust/backorders.sv.md
+    - Orderstatus: products/orderly-trust/order-status.sv.md

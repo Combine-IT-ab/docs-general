@@ -1,5 +1,5 @@
 ---
-title: "Business Central to Virtualstock: cancellation"
+title: "Cancelling order lines in Virtualstock"
 description: "Web Connect reports order lines that cannot be delivered from Business Central to Virtualstock as cancelled, with item, line reference and quantity."
 summary: "When order lines from Virtualstock cannot be delivered, for example back-ordered lines, Web Connect reports them as cancelled to Virtualstock. Each line is sent with its part number, Virtualstock line reference and the quantity that will not be delivered."
 lang: en
@@ -17,9 +17,11 @@ faq:
 last_reviewed: 2026-11-19
 ---
 
-# Business Central to Virtualstock: cancellation
+# Cancelling order lines in Virtualstock
 
 When order lines from Virtualstock cannot be delivered, for example back-ordered lines, Web Connect reports them as cancelled to Virtualstock. Each line is sent with its part number, Virtualstock line reference and the quantity that will not be delivered.
+
+This page only covers cancellations. For orders, dispatches, stock and setup, see the overview: [Business Central and Virtualstock integration](../overview.md).
 
 | | |
 |---|---|

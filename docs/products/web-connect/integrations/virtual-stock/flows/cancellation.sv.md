@@ -1,5 +1,5 @@
 ---
-title: "Från Business Central till Virtualstock: makulering"
+title: "Makulera orderrader i Virtualstock"
 description: "Web Connect rapporterar orderrader som inte kan levereras från Business Central till Virtualstock som makulerade, med artikel, radreferens och antal."
 summary: "När orderrader från Virtualstock inte kan levereras, till exempel restnoterade rader, rapporterar Web Connect dem som makulerade till Virtualstock. Varje rad skickas med sitt artikelnummer, Virtualstocks radreferens och det antal som inte kommer att levereras."
 lang: sv
@@ -17,9 +17,11 @@ faq:
 last_reviewed: 2026-11-19
 ---
 
-# Från Business Central till Virtualstock: makulering
+# Makulera orderrader i Virtualstock
 
 När orderrader från Virtualstock inte kan levereras, till exempel restnoterade rader, rapporterar Web Connect dem som makulerade till Virtualstock. Varje rad skickas med sitt artikelnummer, Virtualstocks radreferens och det antal som inte kommer att levereras.
+
+Den här sidan gäller bara makuleringar. Order, leveranser, lagersaldo och uppsättning finns i översikten: [Business Central och Virtualstock: integration](../overview.md).
 
 | | |
 |---|---|
