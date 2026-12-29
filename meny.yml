@@ -198,9 +198,10 @@ nav:
     - Job Queues: products/easy-connect/job-queues.md
   - Job Queue Monitor:
     - Overview: products/job-queue-monitor/README.md
+    - Monitor and Restart Failed Jobs: products/job-queue-monitor/how-to-configure.md
     - Background Monitor Setup: products/job-queue-monitor/background-monitor-setup.md
+    - Table Monitoring: products/job-queue-monitor/table-monitoring.md
     - Background Monitor Log: products/job-queue-monitor/background-monitor-log.md
-    - How to Configure: products/job-queue-monitor/how-to-configure.md
   - How-to:
     - Overview: how-to/README.md
     - Web Connect:
@@ -242,6 +243,7 @@ nav:
       - Create or Edit an Order Status: how-to/orderly-trust/create-or-edit-order-status.md
     - Job Queue Monitor:
       - How to Configure and Activate: products/job-queue-monitor/how-to-configure.md
+      - Job Queue Not Running: how-to/job-queue-monitor/job-queue-not-running.md
 
 # Svenska menyn, visas på svenska sidor (/docs/sv/...). Rubrikerna på svenska.
 # En rad vars .sv.md inte finns än hoppas över, så menyn kan stå klar före översättningarna.
@@ -399,3 +401,10 @@ nav_sv:
       - Leverantörskostnader på projekt: products/web-connect/integrations/milient/flows/supplier-costs.sv.md
       - Kundfakturor och kreditnotor: products/web-connect/integrations/milient/flows/invoice-inbound.sv.md
       - Bokförda fakturanummer: products/web-connect/integrations/milient/flows/posted-invoice-number.sv.md
+  - Job Queue Monitor:
+    - Översikt: products/job-queue-monitor/README.sv.md
+    - Övervaka och starta om jobb: products/job-queue-monitor/how-to-configure.sv.md
+    - Background Monitor Setup: products/job-queue-monitor/background-monitor-setup.sv.md
+    - Tabellövervakning: products/job-queue-monitor/table-monitoring.sv.md
+    - Background Monitor Log: products/job-queue-monitor/background-monitor-log.sv.md
+    - Jobbkön körs inte: how-to/job-queue-monitor/job-queue-not-running.sv.md

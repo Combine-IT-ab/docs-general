@@ -1,44 +1,44 @@
-# Background Monitor Log
+---
+title: "Background Monitor Log: failed and restarted job queue entries"
+---
+# Background Monitor Log: failed and restarted job queue entries
 
 > **BC view name:** Background Monitor Log
 
-## Overview
-
-The Background Monitor Log records all actions performed by the Job Queue Monitor. Every time the monitor detects an issue — such as a job entering Error state or exceeding its maximum runtime — a log entry is created.
-
-Use this view to track what happened, why it happened, and what the monitor did in response.
-
-## What Is Logged
-
-A log entry is created when:
-
-- A Job Queue Entry enters Error
-- A job exceeds the configured runtime threshold
-- The monitor restarts or otherwise handles a job
-- An alarm condition is triggered from Table Monitor Entries
+The Background Monitor Log shows every event that Job Queue Monitor has handled in Business Central: which job queue entry failed, when, and with which error message. Use it to find jobs that fail again and again.
 
 ## Fields
 
 | Field | Description |
-|-------|-------------|
-| **Created DateTime** | Date and time when the log entry was created. |
-| **Record ID Text** | The Record ID related to the monitored event. |
-| **Job Name** | Name of the Job Queue Entry as defined in Job Queue Entries. |
-| **Job Status** | Status of the job when the monitor was triggered (commonly Error). |
-| **Error Message** | The error message reported by the job. |
-| **Successful** | Indicates the action taken by the monitor (e.g. Action applied). |
-| **Successful DateTime** | Date and time when the monitor action was completed. |
+|---|---|
+| **Entry No.** | The number of the log entry. |
+| **Created DateTime** | When the monitor found the problem. |
+| **Record ID Text** | The record that the event is about, for example the job queue entry. |
+| **Job Name** | The name of the job, for example *WCM Upload Job*. |
+| **Job Status** | The status of the job when the monitor found it, usually *Error*. |
+| **Error Message** | The error message from the job. |
+| **Successful** | The result of the monitor's action. *Action Applied* means that the monitor has handled the event. |
+| **Successful DateTime** | When the action was done. |
 
-## How to Use This Page
+## How to read the log
 
-- Confirm that the Job Queue Monitor is actively handling errors
-- Verify that jobs are being restarted automatically
-- Investigate recurring failures or unstable jobs
-- Correlate email alerts with actual monitor actions
+| You see | It usually means | Do this |
+|---|---|---|
+| Single rows now and then, with different errors | Temporary errors, for example two jobs that updated the same record | Nothing, as long as the job runs again. |
+| The same job and the same error message many times | The cause remains, and a restart does not help | Correct what the error message describes. |
+| No new rows, although a job has failed | The entry is not monitored, or the monitor has stopped | Check **Monitor Active** on the entry and **Last Monitor Run** in [Background Monitor Setup](background-monitor-setup.md). |
 
-This page is read-only and intended for diagnostics and audit purposes.
+*Action Applied* does not mean that the cause of the error is corrected. Check the status of the entry in **Job Queue Entries**.
+
+## Not the same as Web Connect Background Log Entries
+
+| Log | Belongs to | Shows |
+|---|---|---|
+| **Background Monitor Log** | Job Queue Monitor | Jobs that failed and that the monitor handled, for all monitored job queue entries |
+| [Web Connect Background Log Entries](../web-connect/general/background-log-entries.md) | Web Connect | What the Web Connect jobs are doing right now, step by step |
 
 ## Related
 
+- [How to monitor and restart failed job queue entries](how-to-configure.md)
 - [Background Monitor Setup](background-monitor-setup.md)
-- [How to Configure and Activate Job Queue Monitor](how-to-configure.md)
+- [Business Central job queue not running](../../how-to/job-queue-monitor/job-queue-not-running.md)

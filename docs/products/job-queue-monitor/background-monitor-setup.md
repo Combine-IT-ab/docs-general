@@ -1,61 +1,62 @@
-# Background Monitor Setup
+---
+title: "Background Monitor Setup: job queue restart and error notification settings"
+---
+# Background Monitor Setup: job queue restart and error notification settings
 
 > **BC view name:** Background Monitor Setup
 
-## Overview
+Background Monitor Setup holds the general settings for Job Queue Monitor in Business Central: how many times a failed job is restarted, how long a job may run and who gets an e-mail. Which jobs are monitored is set on each job queue entry.
 
-Background Monitor Setup defines the global rules and behavior of the Job Queue Monitor. It does not select which jobs are monitored — that is done per Job Queue Entry.
+To set up the monitor from the start, follow [How to monitor and restart failed job queue entries](how-to-configure.md).
 
-## Prerequisites
+## General
 
-Before the monitor can run:
-
-- The Background Job Queue Monitor extension must be installed
-- A valid license must be activated (found under **Licenses** in Background Monitor Setup)
-- Background Monitor Setup must be configured
-- The monitor must be enabled
-- The monitor schedule must be started manually using **Start/Update Job Queue Monitor Schedule** (this cannot be triggered externally)
-
-## General Settings
+The field names are written as they are shown in Business Central.
 
 | Field | Description |
-|-------|-------------|
-| **Enabled** | Activates or deactivates the Background Job Queue Monitor. |
-| **Job Queue Max Tries** | Maximum number of restart attempts per job. Set to 0 for unlimited retries. |
-| **Job Queue General Runtime Max (min)** | Maximum allowed runtime before a job is considered not responding and restarted. 0 disables runtime monitoring. |
-| **E-mail Recipient List** | Email addresses that receive error notifications. Multiple addresses separated by `;` or `,`. |
-| **Email on Error** | Must be enabled to send error notifications. |
-| **E-mail Re Occurrence (Minutes)** | How often error emails are resent while the issue persists. Default: 15 minutes. |
-| **Daily E-mail Summary** | Sends a daily summary of monitor events. |
-| **Daily E-mail Time** | Time of day when the daily summary email is sent. |
+|---|---|
+| **Enabled** | Turns the monitor on or off. |
+| **Job Queue Max Tries** | The maximum number of times a job is restarted. 0 means no limit. |
+| **Job Queue General Runtime Max (min)** | How many minutes a job may run before it is treated as an error and restarted. 0 turns the check off. |
+| **E-mail Receipient List** | The e-mail addresses that get the notifications. Separate several addresses with `;` or `,`. |
+| **E-mail on Error** | Sends an e-mail when an error occurs. If it is off, only the daily summary is sent. |
+| **E-mail Re Occurence (Minuts)** | How often the e-mail is repeated while the error remains. The default is 15 minutes. |
+| **Daily E-Mail Summary** | Sends a summary once a day. |
+| **Daily E-Mail Time** | The time of day when the summary is sent. |
 
-## Table Monitor Entries
+## General Table Monitor Entries
 
-Table Monitor Entries enable volume-based monitoring — detecting if too few or too many records are created within a time interval.
+Rules that send an alarm when too few or too many records are created in a table. See [Table monitoring](table-monitoring.md).
 
-**Typical use cases:**
+## License
 
-- Detect missing order inflow
-- Detect unexpected data spikes
-- Monitor integration throughput
+Shows the license model and how long the license is valid. Contact [info@combineit.se](mailto:info@combineit.se) for a license or a trial period.
 
-### Fields
+## Last Monitor Run
+
+**Last Monitor Run** at the bottom of the page shows when the monitor last ran. As standard it runs every 5 minutes, so an older time means that the monitor has stopped. See [If the monitor has stopped](how-to-configure.md#if-the-monitor-has-stopped).
+
+## Actions
+
+| Action | Description |
+|---|---|
+| **Send Test Mail** | Sends a test e-mail, so you can check that notifications arrive. |
+| **Start/Update Job Queue Monitor Schedule** | Creates or updates the job queue entry that runs the monitor. |
+| **Run Monitor Entries** | Runs the table monitor entries. |
+
+## Settings on each job queue entry
+
+Open the entry in **Job Queue Entries**. The settings are in the group **Job Queue Monitor**.
 
 | Field | Description |
-|-------|-------------|
-| **Enabled** | Activates monitoring for this entry. |
-| **Code** | Unique identifier for the monitor rule. |
-| **Description** | Description of what is being monitored. |
-| **Table No.** | Business Central table being monitored. |
-| **Monitor Start Time** | Time when monitoring starts. |
-| **Monitor End Time** | Time when monitoring ends. |
-| **Last Alarm Type** | Type of the last triggered alarm. |
-| **Last Alarm Count** | Number of alarms triggered. |
-| **Last Alarm Date Time** | Date and time of the last alarm. |
-| **Normal Minimum Count Entries during Interval** | Triggers an alarm if record count is below this value during the interval. 0 disables the check. |
-| **Normal Maximum Count Entries during Interval** | Triggers an alarm if record count exceeds this value. Use a large number to disable max checks. |
+|---|---|
+| **Monitor Active** | The entry is monitored. |
+| **Monitor Max Runtime (min)** | The maximum runtime in minutes for this entry. |
+| **E-mail Receipient List** | E-mail addresses for this entry. |
+| **Set to Ready** | A failed entry is set back to *Ready* automatically. If it is off, you only get the e-mail. |
 
 ## Related
 
+- [How to monitor and restart failed job queue entries](how-to-configure.md)
+- [Table monitoring](table-monitoring.md)
 - [Background Monitor Log](background-monitor-log.md)
-- [How to Configure and Activate Job Queue Monitor](how-to-configure.md)
