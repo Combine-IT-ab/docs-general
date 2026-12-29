@@ -1,6 +1,6 @@
 ---
-title: "Business Central och Sitoo POS: integration"
-description: "Web Connect kopplar Business Central till Sitoo POS: butikernas försäljning och returer in, artiklar och priser ut, och leveranser, returer och lager emellan."
+title: "Dynamics 365 Business Central och Sitoo POS: integration"
+description: "Web Connect kopplar Dynamics 365 Business Central till Sitoo POS: butikernas försäljning och returer in, artiklar och priser ut, leveranser och lager emellan."
 summary: "Web Connect från CombineIT kopplar Microsoft Dynamics 365 Business Central till Sitoo POS, kassa- och butiksplattformen. Försäljning och returer i butikerna blir försäljningsfakturor och kreditnotor i Business Central, artiklar och priser kan skickas till Sitoo, och leveranser till butiker, returer från butiker och lagerförändringar går mellan de två systemen. Alla mappningar och regler finns i ditt eget Business Central, där du själv kan se och ändra dem."
 lang: sv
 translation_key: integration-sitoo
@@ -10,6 +10,7 @@ system: "Sitoo POS"
 system_category: "POS"
 data_flows: 10
 keywords:
+  - dynamics 365 sitoo
   - business central sitoo integration
   - sitoo business central
   - sitoo erp integration
@@ -27,7 +28,7 @@ faq:
 last_reviewed: 2026-11-19
 ---
 
-# Business Central och Sitoo POS: integration
+# Dynamics 365 Business Central och Sitoo POS: integration
 
 Web Connect från CombineIT kopplar Microsoft Dynamics 365 Business Central till Sitoo POS, kassa- och butiksplattformen. Försäljning och returer i butikerna blir försäljningsfakturor och kreditnotor i Business Central, artiklar och priser kan skickas till Sitoo, och leveranser till butiker, returer från butiker och lagerförändringar går mellan de två systemen. Alla mappningar och regler finns i ditt eget Business Central, där du själv kan se och ändra dem.
 
