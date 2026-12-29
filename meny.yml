@@ -399,3 +399,14 @@ nav_sv:
       - Leverantörskostnader på projekt: products/web-connect/integrations/milient/flows/supplier-costs.sv.md
       - Kundfakturor och kreditnotor: products/web-connect/integrations/milient/flows/invoice-inbound.sv.md
       - Bokförda fakturanummer: products/web-connect/integrations/milient/flows/posted-invoice-number.sv.md
+  - Easy Connect:
+    - Översikt: products/easy-connect/README.sv.md
+    - Sätt upp bolagen: products/easy-connect/setup.sv.md
+    - Fältmappning: products/easy-connect/sync-data-fields.sv.md
+    - Grunddata: products/easy-connect/master-data-handling.sv.md
+    - Bolaget som äger grunddatan: products/easy-connect/master-data-companies.sv.md
+    - Ändringslogg för grunddata: products/easy-connect/master-data-change-log.sv.md
+    - Synklogg: products/easy-connect/sync-log-entries.sv.md
+    - Jobbköer: products/easy-connect/job-queues.sv.md
+    - Guider: how-to/easy-connect/README.sv.md
+    - Order synkas inte automatiskt: how-to/easy-connect/orders-not-handled-automatically.sv.md

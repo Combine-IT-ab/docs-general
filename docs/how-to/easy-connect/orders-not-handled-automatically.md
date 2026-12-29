@@ -1,39 +1,49 @@
-# Orders Are Not Being Handled Automatically
+---
+title: "Orders are not synchronized between Business Central companies"
+description: "An order in Easy Connect is not created in the other Business Central company. Check the job queue, the filter in Setup and the sync log, in that order."
+lang: en
+translation_key: easy-connect-orders-not-handled
+product: easy-connect
+last_reviewed: 2026-12-29
+---
+# Orders are not synchronized between Business Central companies
 
-## Issue
+When Easy Connect does not create an order in the other Business Central company, the most common reason is that the job queue has stopped in the subsidiary. The field **Sync Qualified** on the document is then **No**. If the jobs are running, check the filter in Setup and the errors in the sync log.
 
-Orders from one company to another (subsidiary or central) are not created automatically, even though Easy Connect is set up correctly.
+## How an order is qualified
 
-## Cause
+1. An order is created in the subsidiary.
+2. The Easy Connect job queue evaluates the order.
+3. If the order meets the conditions, the job sets **Sync Qualified** to **Yes**.
+4. The order is synchronized to the central company.
 
-When checking the document, the field **Sync Qualified** is set to **No**.
+If the job is not running, step 2 never happens and the order stays at **No**.
 
-The most common reason is that the Job Queue in the subsidiary company is not running. In Easy Connect, documents are only marked as Sync Qualified = Yes when the relevant job queues are running and processing documents. If the job queue is stopped, documents will never be qualified for synchronization.
+## 1. Check the job queues
 
-## How Sync Qualified Works
+1. Open **Job Queue Entries** in the subsidiary.
+2. Check that [the Easy Connect jobs](../../products/easy-connect/job-queues.md) are there, that **Status** is Ready and that they are running.
+3. Do the same in the central company. The jobs must run in both companies.
+4. Restart the jobs that have stopped.
 
-1. An order is created in the subsidiary company
-2. The Easy Connect job queue evaluates the document
-3. If conditions are met, the job queue sets **Sync Qualified = Yes**
-4. The order is then synced to the central company
+When the jobs are running again, waiting orders are evaluated and created in the central company.
 
-If step 2 does not run, step 3 never happens.
+## 2. Check the filter
 
-## Recommended Checks
+If the jobs are running but the order is still **No**, compare the order with **Sync to Central Table View** in [Setup](../../products/easy-connect/setup.md). Only orders that match the filter are synchronized.
 
-1. Go to **Job Queue Entries** in the subsidiary company
-2. Verify that the Easy Connect job queues are present, set to Ready, and actively running
-3. Repeat the same check in the central company
-4. Restart the job queues if needed
+## 3. Check the log
 
-> Both the subsidiary and the central company must have active job queues for Easy Connect to work correctly.
+Open [Sync Log Entries](../../products/easy-connect/sync-log-entries.md) and find the order.
 
-## Result
-
-Once the job queues are running, documents will be evaluated, Sync Qualified will be set to Yes, and orders will be created automatically in the central company.
+| You see | Do this |
+|---|---|
+| **Sync Error** is ticked | Read **Message** and correct the error. |
+| The order was synchronized, but a later change is missing in the central company | Check **Block Update Table View** in [Setup](../../products/easy-connect/setup.md). It stops changes, for example when the order is being picked. |
+| The error remains after it was corrected | Check **Error Try Count** in [Setup](../../products/easy-connect/setup.md). It limits how many times the synchronization is tried. |
 
 ## Related
 
-- [Easy Connect Job Queues](../../products/easy-connect/job-queues.md)
-- [Easy Connect Sync Log Entries](../../products/easy-connect/sync-log-entries.md)
-- [Easy Connect Setup](../../products/easy-connect/setup.md)
+- [Job queues](../../products/easy-connect/job-queues.md)
+- [Sync log](../../products/easy-connect/sync-log-entries.md)
+- [Setup](../../products/easy-connect/setup.md)

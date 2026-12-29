@@ -1,63 +1,62 @@
-# Easy Connect Sync Data Fields
+---
+title: "Map order fields between Business Central companies"
+description: "In Sync Data Fields you choose which order fields Easy Connect copies between two Business Central companies, in which direction and with which value."
+lang: en
+translation_key: easy-connect-sync-data-fields
+product: easy-connect
+last_reviewed: 2026-12-29
+---
+# Map order fields between Business Central companies
 
-> **BC view name:** Sync Data Fields
+In Sync Data Fields you choose which fields on sales orders and return orders Easy Connect copies between the selling company and the warehouse company. For each field you set the direction, and whether the value is copied as it is or replaced. Each row is one field in a Business Central table, for example on the sales header or the sales line.
 
-## Overview
+> **BC view name:** Sync Data Fields. Open it from **Easy Connect Setup → Actions → Field Mappings**.
 
-Sync Data Fields define how each field is synchronized between the Subsidiary company and the Central company in Easy Connect. This configuration determines which fields participate in synchronization, which direction data flows, whether a field should be replaced with a fixed value, whether certain fields are mandatory, and the order in which values are validated.
+## Examples
 
-Access the mapping from: **Easy Connect Setup → Actions → Field Mappings**
+| You want to | Direction | Set |
+|---|---|---|
+| Copy items, quantities, dimensions and descriptions to the warehouse company | Subsidiary → Central | **Active** for Subsidiary → Central |
+| Use one fixed customer number in the warehouse company | Subsidiary → Central | **Substitute Value Type** = Fixed Text and **Substitute Value** = the customer number, for example `IC-1000` |
+| Send the tracking number back to the selling company | Central → Subsidiary | **Active** for Central → Subsidiary |
 
-Each row represents a field in a Business Central table that Easy Connect can synchronize. Only fields with **OnField Validate** enabled are processed during synchronization.
+In the second example the customer number in the subsidiary is ignored. The order in the central company always gets `IC-1000`.
 
-## Field Descriptions
-
-### Company & Field Identification
-
-| Field | Description |
-|-------|-------------|
-| **Subsidiary Company Name** | The subsidiary company configured in Easy Connect Setup. Visible only when the setup links multiple subsidiaries. |
-| **Table Name** | The BC table where the field exists (e.g. Sales Header, Sales Line). |
-| **Field No.** | Internal field number in the table. |
-| **Field Caption** | The readable name of the field (e.g. Sell-to Customer No.). |
-
-### Synchronization & Validation Logic
-
-| Field | Description |
-|-------|-------------|
-| **OnField Validate** | Must be enabled for the field to be included in synchronization. If OFF, Easy Connect ignores this field entirely. |
-| **Subsidiary Field Mandatory (SO)** | Indicates the field is required on Sales Orders in the subsidiary company. |
-| **Subsidiary Field Mandatory (RO)** | Indicates the field is required on Return Orders in the subsidiary company. |
-| **Condition Code** | Optional condition that controls when the field should be applied. Uses the same condition logic as Web Connect. |
-| **Validation Order** | Determines processing order when multiple fields in the same table must be validated in sequence. 0 = standard order. |
-
-### Value Substitution & Overrides
+## The field
 
 | Field | Description |
-|-------|-------------|
-| **Substitute Value Type** | Specifies how the replacement value should be determined: Fixed Text or Field Value. |
-| **Substitute Value** | The actual value to use instead of the source field value. Common for pricing, customer no., posting groups. |
+|---|---|
+| **Subsidiary Company Name** | The subsidiary the row applies to. Shown only when the setup has several subsidiaries. |
+| **Table Name** | The Business Central table, for example Sales Header or Sales Line. |
+| **Field No.** | The number of the field in the table. |
+| **Field Caption** | The name of the field, for example Sell-to Customer No. |
 
-**Example:** If a Sales Order in the Subsidiary must always use customer number `IC-AS` in the Central company:
-- Substitute Value Type = Fixed Text
-- Substitute Value = IC-AS
-
-The customer number from the Subsidiary is ignored — the order in Central always uses `IC-AS`.
-
-### Direction Control (One-way vs Two-way Sync)
+## Direction
 
 | Field | Description |
-|-------|-------------|
-| **Active – Subsidiary → Central** | Enables synchronization from Subsidiary to Central. Typically ON for most fields. |
-| **Active – Central → Subsidiary** | Enables synchronization from Central to Subsidiary. Normally OFF except for special cases like tracking numbers. |
+|---|---|
+| **Active – Subsidiary → Central** | The field is copied from the subsidiary to the central company. On for most fields. |
+| **Active – Central → Subsidiary** | The field is copied from the central company to the subsidiary. Normally off, except for values such as tracking numbers. |
 
-**Typical usage:**
+## Validation and conditions
 
-Subsidiary → Central: Sell-to Customer No., Item No., quantities, dimensions, line descriptions.
+| Field | Description |
+|---|---|
+| **OnField Validate** | Must be on for the field to be included in the synchronization. If it is off, Easy Connect ignores the field. |
+| **Subsidiary Field Mandatory (SO)** | The field is required on sales orders in the subsidiary. |
+| **Subsidiary Field Mandatory (RO)** | The field is required on return orders in the subsidiary. |
+| **Condition Code** | An optional condition that decides when the field is used. The logic is the same as in the [Web Connect condition list](../web-connect/general/condition-list.md). |
+| **Validation Order** | The order in which fields in the same table are validated. 0 is the standard order. |
 
-Central → Subsidiary: Tracking numbers, shipment references.
+## Replace a value
+
+| Field | Description |
+|---|---|
+| **Substitute Value Type** | Where the new value comes from: Fixed Text or Field Value. |
+| **Substitute Value** | The value used instead of the original. Common for customer number, prices and posting groups. |
 
 ## Related
 
-- [Easy Connect Setup](setup.md)
-- [Easy Connect Sync Log Entries](sync-log-entries.md)
+- [Set up the companies](setup.md)
+- [Follow the synchronization in the log](sync-log-entries.md)
+- [Easy Connect overview](README.md)
