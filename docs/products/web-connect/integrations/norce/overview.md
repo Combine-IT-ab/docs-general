@@ -1,6 +1,6 @@
 ---
-title: "Business Central and Norce Commerce integration"
-description: "Web Connect connects Business Central with Norce Commerce: orders in, and order status, shipments, stock, products, prices and customers out to Norce Commerce."
+title: "Dynamics 365 Business Central and Norce Commerce integration"
+description: "Web Connect connects Dynamics 365 Business Central with Norce Commerce: orders in, and order status, shipments, stock, products, prices and customers out."
 summary: "Web Connect by CombineIT connects Microsoft Dynamics 365 Business Central with Norce Commerce, the e-commerce platform. Orders from Norce Commerce are created as sales orders in Business Central, and order status, shipments, stock, products, price lists, prices and customers are sent back to Norce Commerce. All mappings and rules live in your own Business Central, where you can see and change them yourself."
 slug: integrations/business-central-norce
 lang: en
@@ -11,6 +11,7 @@ system: "Norce Commerce"
 system_category: "e-commerce"
 data_flows: 10
 keywords:
+  - dynamics 365 norce
   - business central norce integration
   - norce business central
   - norce commerce erp integration
@@ -30,7 +31,7 @@ faq:
 last_reviewed: 2026-11-19
 ---
 
-# Business Central and Norce Commerce integration
+# Dynamics 365 Business Central and Norce Commerce integration
 
 Web Connect by CombineIT connects Microsoft Dynamics 365 Business Central with Norce Commerce, the e-commerce platform. Orders from Norce Commerce are created as sales orders in Business Central, and order status, shipments, stock, products, price lists, prices and customers are sent back to Norce Commerce. All mappings and rules live in your own Business Central, where you can see and change them yourself.
 

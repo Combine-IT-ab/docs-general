@@ -51,7 +51,7 @@ Open the entry in **Job Queue Entries**. The settings are in the group **Job Que
 | Field | Description |
 |---|---|
 | **Monitor Active** | The entry is monitored. |
-| **Monitor Max Runtime (min)** | The maximum runtime in minutes for this entry. |
+| **Monitor Max Runtime (min)** | The maximum runtime in minutes for this entry. If it is 0, **Job Queue General Runtime Max (min)** applies. |
 | **E-mail Receipient List** | E-mail addresses for this entry. |
 | **Set to Ready** | A failed entry is set back to *Ready* automatically. If it is off, you only get the e-mail. |
 

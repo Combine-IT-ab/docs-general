@@ -8,4 +8,7 @@ Orderly Trust sets an order status on each sales order in Business Central, base
 
 ## Related
 
+- [Orderly Trust for Business Central](../../products/orderly-trust/README.md)
+- [Clear backorders](../../products/orderly-trust/backorders.md)
+- [Order status](../../products/orderly-trust/order-status.md)
 - [How-to Overview](../README.md)

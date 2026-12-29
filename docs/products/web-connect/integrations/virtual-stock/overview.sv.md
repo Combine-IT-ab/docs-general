@@ -1,7 +1,7 @@
 ---
 title: "Business Central och Virtualstock: integration"
-description: "Web Connect kopplar Business Central till Virtualstock dropship: återförsäljarnas order in, bekräftelser, leveranser och lagersaldo ut. Du styr allt i Business Central."
-summary: "Web Connect från CombineIT kopplar Microsoft Dynamics 365 Business Central till Virtualstock, dropshipplattformen mellan återförsäljare och deras leverantörer. Återförsäljarnas order hämtas från Virtualstock till Business Central som försäljningsorder, och orderbekräftelser, leveranser med spårning och fritt lagersaldo skickas tillbaka till Virtualstock. Alla mappningar och regler finns i ditt eget Business Central, där du kan se och ändra dem själv."
+description: "Integration mellan Business Central och Virtualstock med Web Connect: återförsäljarnas order in, och bekräftelser, leveranser och lagersaldo ut."
+summary: "Integrationen mellan Business Central och Virtualstock är byggd med Web Connect från CombineIT. Den kopplar Microsoft Dynamics 365 Business Central till Virtualstock, dropshipplattformen mellan återförsäljare och deras leverantörer. Återförsäljarnas order hämtas från Virtualstock till Business Central som försäljningsorder, och orderbekräftelser, leveranser med spårning och fritt lagersaldo skickas tillbaka till Virtualstock. Alla mappningar och regler finns i ditt eget Business Central, där du kan se och ändra dem själv."
 lang: sv
 translation_key: integration-virtual-stock
 product: web-connect
@@ -28,7 +28,7 @@ last_reviewed: 2026-11-19
 
 # Business Central och Virtualstock: integration
 
-Web Connect från CombineIT kopplar Microsoft Dynamics 365 Business Central till Virtualstock, dropshipplattformen mellan återförsäljare och deras leverantörer. Återförsäljarnas order hämtas från Virtualstock till Business Central som försäljningsorder, och orderbekräftelser, leveranser med spårning och fritt lagersaldo skickas tillbaka till Virtualstock. Alla mappningar och regler finns i ditt eget Business Central, där du kan se och ändra dem själv.
+Integrationen mellan Business Central och Virtualstock är byggd med Web Connect från CombineIT. Den kopplar Microsoft Dynamics 365 Business Central till Virtualstock, dropshipplattformen mellan återförsäljare och deras leverantörer. Återförsäljarnas order hämtas från Virtualstock till Business Central som försäljningsorder, och orderbekräftelser, leveranser med spårning och fritt lagersaldo skickas tillbaka till Virtualstock. Alla mappningar och regler finns i ditt eget Business Central, där du kan se och ändra dem själv.
 
 ## I korthet
 
