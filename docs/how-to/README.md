@@ -43,3 +43,4 @@ Step-by-step guides for common tasks and troubleshooting across CombineIT produc
 ## Job Queue Monitor
 
 - [How to configure and activate Job Queue Monitor](../products/job-queue-monitor/how-to-configure.md)
+- [Business Central job queue not running: causes and how to restart it](job-queue-monitor/job-queue-not-running.md)
