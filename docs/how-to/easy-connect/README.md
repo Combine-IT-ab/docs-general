@@ -1,19 +1,27 @@
-# How-to: Easy Connect
+---
+title: "Easy Connect guides for Business Central intercompany flows"
+description: "Guides for Easy Connect, the app that synchronizes orders and master data between Business Central companies. Start here when an order is not synchronized."
+lang: en
+translation_key: easy-connect-how-to
+product: easy-connect
+last_reviewed: 2026-12-29
+---
+# Easy Connect guides for Business Central intercompany flows
 
-Easy Connect automates intercompany flows between Business Central companies in the same group: orders are synchronized between companies, and master data is distributed from a central company. These guides cover common problems. How Easy Connect works is described in the product documentation.
+These guides help you solve common problems with Easy Connect, the app that synchronizes orders and master data between Business Central companies in the same group. How the app works is described in the [Easy Connect overview](../../products/easy-connect/README.md).
 
 ## Guides
 
-- [Orders are not being handled automatically](orders-not-handled-automatically.md)
+- [Orders are not synchronized automatically](orders-not-handled-automatically.md)
 
 ## Product documentation
 
-- [Easy Connect overview](../../products/easy-connect/README.md)
-- [Setup](../../products/easy-connect/setup.md)
+- [Set up the companies](../../products/easy-connect/setup.md)
+- [Map fields between the companies](../../products/easy-connect/sync-data-fields.md)
+- [Synchronize master data between companies](../../products/easy-connect/master-data-handling.md)
+- [Follow the synchronization in the log](../../products/easy-connect/sync-log-entries.md)
 - [Job queues](../../products/easy-connect/job-queues.md)
-- [Master data handling](../../products/easy-connect/master-data-handling.md)
-- [Sync log entries](../../products/easy-connect/sync-log-entries.md)
 
 ## Related
 
-- [How-to Overview](../README.md)
+- [All how-to guides](../README.md)

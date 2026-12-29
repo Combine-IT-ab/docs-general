@@ -1,33 +1,32 @@
-# Easy Connect Job Queues
+---
+title: "Job queues for intercompany synchronization in Business Central"
+description: "Easy Connect uses three job queues in Business Central: for orders between companies, internal prices and master data. See where each one runs."
+lang: en
+translation_key: easy-connect-job-queues
+product: easy-connect
+last_reviewed: 2026-12-29
+---
+# Job queues for intercompany synchronization in Business Central
 
-Easy Connect uses Microsoft Business Central Job Queues to automatically synchronize documents and master data between companies. These job queues must be set up correctly for Easy Connect to work as intended.
+Easy Connect uses three job queues in Business Central: one for orders, one for internal price lists and one for master data. The order job must run in both the subsidiary and the central company. Without the job queues, nothing is synchronized automatically.
 
-## Order Synchronization Job Queue
+| Job | What it does | Company | How often |
+|---|---|---|---|
+| **WCM Run Document Sync** | Synchronizes sales orders, and updates such as shipments, invoicing and status changes | Both the subsidiary and the central company | Every few minutes |
+| **WCM EasyConnect PriceList Job** | Creates and updates internal price lists, when prices are based on the central company | See [Internal prices](setup.md#internal-prices) | Usually once a day |
+| **WCM Job Queue Master Data** | Sends items, price lists and other tables chosen in [Master Data Handling](master-data-handling.md) | Only the central company | Once a day is recommended |
 
-**Job:** `WCM Run Document Sync`
+## Check that the jobs are running
 
-This job queue handles order synchronization between companies. It synchronizes sales orders between Subsidiary Company and Central Company and handles updates such as shipment, invoicing, and status changes.
+1. Open **Job Queue Entries** in the subsidiary.
+2. Check that the jobs are there and that **Status** is Ready.
+3. Do the same in the central company.
+4. Restart a job that has stopped.
 
-> **Important:** This job queue must be configured and running in **both** the Central and Subsidiary companies. Recommended to run frequently (e.g. every few minutes).
-
-## Price List Synchronization Job Queue
-
-**Job:** `WCM EasyConnect PriceList Job`
-
-This job queue is responsible for intercompany price list handling. It creates and updates internal price lists and is used when pricing is derived from the Central company.
-
-Typically scheduled once per day.
-
-## Master Data Synchronization Job Queue
-
-**Job:** `WCM Job Queue Master Data`
-
-This job queue synchronizes master data from the Central company to other companies. It sends master data such as items, price lists, and other configured master tables.
-
-Runs only in the **Central company**. Uses the configuration defined in [Easy Connect Master Data Handling](master-data-handling.md).
+To restart stopped jobs automatically and get an e-mail when it happens, use [Job Queue Monitor](../job-queue-monitor/README.md).
 
 ## Related
 
-- [Easy Connect Setup](setup.md)
-- [Easy Connect Master Data Handling](master-data-handling.md)
-- [Easy Connect Master Data Change Log](master-data-change-log.md)
+- [Orders are not synchronized automatically](../../how-to/easy-connect/orders-not-handled-automatically.md)
+- [Set up the companies](setup.md)
+- [Synchronize master data between companies](master-data-handling.md)
