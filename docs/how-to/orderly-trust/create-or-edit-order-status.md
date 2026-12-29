@@ -54,5 +54,6 @@ All conditions with Trigger **On Schedule** are run by codeunit **12096920 WCM U
 
 ## Related
 
+- [Order status in Orderly Trust](../../products/orderly-trust/order-status.md)
 - [How-to: Orderly Trust](README.md)
 - [Integrations or automation not running](../web-connect/integration-not-running.md)
